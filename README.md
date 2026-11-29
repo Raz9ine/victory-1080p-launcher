@@ -1,24 +1,22 @@
-# VIctory 1080p Frame-Time launcher
+# VIctory NVIDIA 1080p Frame-Time build
 
-A Windows batch script for the VIctory-NVIDIA 1080p Series X Frame-Time test profile. It uses matched Balanced DLSS, 2x frame generation, and mouse and keyboard.
+This package contains the experimental 1080p Frame-Time build, its standalone Windows launcher, and a snapshot of the modified VIctory-NVIDIA source based on revision 0915e8d7f6471173cd368b604646250191633393.
 
-## Setup
+The changes include GPU wait handling for dynamic descriptors and texture bakes, buffer refresh filtering, upload packing, and diagnostics for stalls and sampled GPU pass timings. In the gameplay test, the build still had frame pacing problems. Treat it as a test build.
 
-1. Save `Play-SeriesX-1080p-Frame-Time.cmd` in a folder where you can keep your launcher settings.
-2. Put your matching `victory-1080p-frame-time.exe` beside the launcher. This profile was tested with the local Frame-Time build based on VIctory source revision `0915e8d` plus local changes. The executable's SHA-256 is `c8096062c9a60362fc3c0dc89c837d7ac0f049376b9f9dea663bb68ffd34ef50`.
-3. Put your existing game folder at `Game` beside the launcher, with `game_scarlett_master.exe` inside it. To use your installation in place, open the launcher in Notepad and set `game_folder` to the directory that contains the game executable.
-4. Place your compatible NVIDIA Streamline runtime in `%LOCALAPPDATA%\VIctory\nvidia-sdk\Streamline\bin\x64`. Keep `sl.interposer.dll` with its companion DLLs. If your runtime is elsewhere, set `dlss_folder` to that directory. You can also set `candidate` to an existing executable elsewhere.
-5. Double-click the launcher. From Command Prompt, add `--check` to validate the paths and show the executable's help without starting the game.
+## Run on Windows
 
-An example layout with the default paths is shown below.
+1. Keep the launcher and `victory-1080p-frame-time.exe` in the same folder.
+2. Put your existing game installation in a `Game` folder beside the launcher, or edit `game_folder` in the launcher to point to the directory containing `game_scarlett_master.exe`.
+3. Put your compatible NVIDIA Streamline runtime under `%LOCALAPPDATA%\VIctory\nvidia-sdk\Streamline\bin\x64`, or edit `dlss_folder` in the launcher. Keep `sl.interposer.dll` with its companion DLLs.
+4. Run `Play-SeriesX-1080p-Frame-Time.cmd`. From Command Prompt, use `--check` to validate the setup without starting the game or `--timings` to collect additional GPU timing samples in gameplay.
 
-```text
-LauncherFolder/
-  Play-SeriesX-1080p-Frame-Time.cmd
-  victory-1080p-frame-time.exe
-  Game/
-    game_scarlett_master.exe
-    ...existing game files
-```
+Game files, NVIDIA DLLs, personal settings, saves, caches, and logs are supplied separately.
 
-This repository contains the launcher and these instructions. Supply the executable, game files, and Streamline runtime from your own setup. The Frame-Time profile is experimental and gameplay performance depends on your system and cache state.
+## Build from source
+
+With the Windows Rust toolchain listed in `source/rust-toolchain.toml` and the MSVC C++ build tools and Windows SDK installed, run `cargo build --release --locked -p victory` from the `source` directory. The output is `source/target/release/victory.exe`. To use it with the launcher, copy it next to the script and name it `victory-1080p-frame-time.exe`, or set `candidate` to its full path.
+
+Packaged executable SHA-256: c8096062c9a60362fc3c0dc89c837d7ac0f049376b9f9dea663bb68ffd34ef50
+
+Upstream: [VIctory-NVIDIA](https://github.com/trustno1-coder/VIctory-NVIDIA). The upstream credits and license notices are retained in [the source tree](source/README.md). See [LICENSE](LICENSE).
